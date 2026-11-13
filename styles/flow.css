@@ -1,0 +1,166 @@
+/* The two SVG scenes: the request map ("Where each request goes", js/flow.js)
+   and the act-0 story ("Why SignalRail?", js/intro.js). Colours come from tokens.css. */
+
+/* ---------- request map ---------- */
+.fh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:0 14px;min-height:42px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.fh .lt{font-size:13px}
+.flegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:var(--muted)}
+.flegend i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:0}
+.flegend .sep{width:1px;height:14px;background:var(--line-2)}
+.flegend svg{vertical-align:-2px;margin-right:5px}
+.flowwrap{overflow-x:auto;padding:10px 12px 14px;background:radial-gradient(circle, var(--dots) 1px, transparent 1.2px) 0 0/22px 22px, var(--surface-2)}
+.flowsvg{display:block;width:100%;min-width:760px;height:auto}
+
+/* paths between boxes; .live while a request travels on them */
+.edge{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:5 6;stroke-linejoin:round}
+.edge.live{stroke-dasharray:none;stroke-width:3}
+.edge.reg.live{stroke:var(--t-reg);filter:drop-shadow(0 0 4px color-mix(in srgb, var(--t-reg) 50%, transparent))}
+.edge.ccf.live{stroke:var(--t-ccf);filter:drop-shadow(0 0 4px color-mix(in srgb, var(--t-ccf) 50%, transparent))}
+.edge.op.live{stroke:var(--t-op);filter:drop-shadow(0 0 4px color-mix(in srgb, var(--t-op) 50%, transparent))}
+.edge.ic{stroke:var(--t-ic);opacity:.45}
+.edge.ic.live{opacity:1}
+
+.flegend .icl{width:16px;height:0;border-radius:0;border-top:2px dashed var(--t-ic);vertical-align:3px}
+/* paths inside a party box: thin, since they are seen zoomed in */
+.edge.in{stroke-width:1;stroke-dasharray:2.5 3;opacity:.6}
+.edge.in.live{stroke-width:1.6;stroke-dasharray:none;opacity:1}
+.flowsvg:not(.zoomed) .edge.in:not(.live){opacity:0}   /* zoomed out: inner paths only while a request uses them */
+
+/* v3 parties: SignalRail and each operator, each with its own CCF. .busy while answering, .ok / .fail after */
+.party > .frame{fill:var(--card);stroke:var(--t-op-soft);stroke-width:1.5;transition:stroke .2s, fill .2s}
+.party.client > .frame{stroke:var(--black)}
+.party.busy > .frame{stroke:var(--t-op);stroke-width:2.5}
+.party.ok > .frame{stroke:var(--ok);fill:var(--ok-soft)}
+.party.fail > .frame{stroke:var(--fail);fill:var(--fail-soft)}
+.ccf > .ccfbox{fill:var(--ca-box);stroke:var(--t-ccf-soft);stroke-width:1.2;transition:stroke .2s}
+.ccf.busy > .ccfbox{stroke:var(--t-ccf);stroke-width:2.2}
+.ccf.ok > .ccfbox{stroke:var(--ok);stroke-width:2.2}
+.ccf.fail > .ccfbox{stroke:var(--fail);stroke-width:2.2}
+.flowsvg:not(.zoomed) .ccf.ok > .ccfbox{fill:var(--ok-soft)}
+/* zoomed out: catalogue slots in each CCF box (an operator's own API; in SignalRail's CCF, one copy per operator) */
+.slot-ov .empty{fill:none;stroke:var(--t-ccf-soft);stroke-width:1.2;stroke-dasharray:3 3}
+.slot-ov .full{opacity:0;transition:opacity .3s}
+.slot-ov.on .full{opacity:1}
+.slot-ov.on .empty{opacity:0}
+.slot-ov{transform-box:fill-box;transform-origin:center}
+.slot-ov.pop{animation:pop .55s ease}
+.slot-ov.sm .empty{stroke-width:.6;stroke-dasharray:1.5 1.5}
+/* discovery finds each copy: a glow, one slot after the other */
+.slot-ov .full{transition:opacity .3s, filter .2s}
+.slot-ov.hit .full{filter:drop-shadow(0 0 3px var(--ok)) drop-shadow(0 0 1px var(--ok))}
+/* the operator checks the token itself on a data call */
+.vchk{font:600 13px var(--f-mono);opacity:0;transition:opacity .25s}
+.vchk.on{opacity:1}
+.vchk.good{fill:var(--ok)}
+.vchk.bad{fill:var(--fail)}
+.mini > rect{fill:var(--card);stroke:var(--t-ccf-soft);stroke-width:.8;transition:stroke .2s, fill .2s}
+.mini.busy > rect{stroke:var(--t-ccf);stroke-width:1.6}
+.mini.ok > rect{stroke:var(--ok);stroke-width:1.6;fill:var(--ok-soft)}
+.mini.cat.filled > rect{fill:var(--ok-soft);stroke:var(--t-op-soft)}
+.dh{font:600 8.5px var(--f-display);fill:var(--ink)}
+.an{font:500 6.5px var(--f-mono);fill:var(--ink)}
+.ak{font:500 6px var(--f-mono);fill:var(--accent)}
+.cl{font:600 15px var(--f-mono);letter-spacing:.02em;fill:var(--t-ccf)}
+/* catalogue sync paths: only shown while a copy flies on them; the copy is the operator's logo */
+.edge.sync{opacity:0}
+.edge.sync.live{opacity:1;stroke-width:2.5;stroke-dasharray:none;stroke:var(--t-ccf)}
+.flyer{filter:drop-shadow(0 2px 4px color-mix(in srgb, var(--black) 35%, transparent))}
+.ch{font:600 6.5px var(--f-mono);letter-spacing:.08em;fill:var(--t-ccf)}
+.mt{font:500 7px var(--f-body);fill:var(--ink)}
+.ms{font:400 5.5px var(--f-body);fill:var(--muted)}
+.mc{font:500 5.5px var(--f-mono);fill:var(--ok)}
+/* zoom: details ("dt") appear only when zoomed in, overview labels ("ov") only when zoomed out */
+.flowsvg .dt,.flowsvg .ov{transition:opacity .4s}
+.flowsvg .dt{opacity:0}
+.flowsvg.zoomed .dt{opacity:1}
+.flowsvg.zoomed .ov{opacity:0}
+.nt{font:600 18px var(--f-display);letter-spacing:-.01em;fill:var(--ink)}
+.ns{font:400 13px var(--f-body);fill:var(--muted)}
+.nk{font:500 13px var(--f-mono);fill:var(--accent)}
+.buslbl{font:500 12.5px var(--f-mono);fill:var(--muted)}
+.colh{font:500 11.5px var(--f-mono);letter-spacing:.14em;fill:var(--muted)}
+.flowsvg .idle{opacity:.22;transition:opacity .3s}
+.flowsvg .hidden{opacity:0}
+
+/* the travelling packet: dot, method label, cargo (CSR, cert, token) */
+.pkt circle{fill:var(--run);stroke:var(--white);stroke-width:3;filter:drop-shadow(0 0 6px color-mix(in srgb, var(--run) 70%, transparent))}
+.pkt.good circle{fill:var(--ok);filter:drop-shadow(0 0 6px color-mix(in srgb, var(--ok) 70%, transparent))}
+.pkt.bad circle{fill:var(--fail);filter:drop-shadow(0 0 6px color-mix(in srgb, var(--fail) 70%, transparent))}
+.pkt rect{fill:var(--black)}
+.pkt text{font:600 12.5px var(--f-mono);fill:var(--white)}
+.cargo rect{fill:var(--card);stroke:var(--black);stroke-width:1.2}
+.cargo text{font:500 12.5px var(--f-mono);fill:var(--ink)}
+
+/* small icons (js/icons.js WIRE) */
+.ic-doc{fill:var(--card);stroke:var(--black);stroke-width:1}
+.ic-ln{fill:none;stroke:var(--icon-line);stroke-width:1.2}
+.ic-seal{fill:var(--t-ccf);stroke:var(--white);stroke-width:1}
+.ic-csr{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:2 1.6}
+.ic-k{fill:none;stroke:var(--warn);stroke-width:2}
+.ic-kl{fill:none;stroke:var(--warn);stroke-width:2;stroke-linecap:round}
+.ic-tok,.flowsvg .chip rect.ic-tok{fill:var(--token-fill);stroke:var(--black);stroke-width:1.3}
+.ic-dash{stroke:var(--black);stroke-width:1.2;stroke-dasharray:1.6 1.4}
+
+/* wallets: what each side keeps (keys, certificates, tokens) */
+.wbox{fill:var(--wallet);stroke:var(--line-2);stroke-width:.8;stroke-dasharray:2.5 2.5}
+.wt{font:500 11.5px var(--f-mono);letter-spacing:.12em;fill:var(--muted)}
+.wempty{font:400 13.5px var(--f-body);fill:var(--faint)}
+.wt.sm{font-size:5.5px}
+.wempty.sm{font-size:6.5px}
+.chip{transform-box:fill-box;transform-origin:center}
+.chip rect{fill:var(--card);stroke:var(--line-2);stroke-width:.7;transition:stroke .2s, fill .2s}
+.chip text{font:500 6.5px var(--f-mono);fill:var(--ink)}
+.chip.use rect{stroke:var(--black);stroke-width:1.2;fill:var(--chip-use)}
+.chip.pop{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+
+/* the CA inside each CCF: stamp + key turn the CSR in the slot into a certificate (flow.forge) */
+.forge .stamp{fill:var(--t-ccf);transition:transform .3s ease}
+.forge.press .stamp{transform:translate(88px,1px)}
+.forge .ckey{opacity:.45;transition:opacity .2s, filter .2s}
+.forge.s-key .ckey{opacity:1;filter:drop-shadow(0 0 3px color-mix(in srgb, var(--warn) 80%, transparent))}
+.forge .slot{fill:var(--card);stroke:var(--line-2);stroke-width:.7;stroke-dasharray:2 2}
+.forge .doc-csr,.forge .doc-cert{opacity:0;transition:opacity .25s}
+.forge.s-csr .doc-csr{opacity:1}
+.forge.s-cert .doc-csr{opacity:0}
+.forge.s-cert .doc-cert{opacity:1}
+.forge.s-cert .slot{stroke:var(--ok);stroke-dasharray:none;fill:var(--ok-soft)}
+
+/* ---------- act 0: the idea ---------- */
+.intro{display:flex;flex-direction:column;gap:14px}
+.intro .panel{padding:12px 12px 6px;background:radial-gradient(circle, var(--dots) 1px, transparent 1.2px) 0 0/22px 22px, var(--surface-2)}
+.iscene{display:block;width:100%;min-width:760px;height:auto}
+.beat,.until{transition:opacity .6s ease}
+.beat{opacity:0}
+.beat.on{opacity:1}
+.until.gone{opacity:0}
+.ilab{font:500 11.5px var(--f-mono);letter-spacing:.14em;fill:var(--muted)}
+.ipers{fill:var(--accent)}
+.ibub{fill:var(--card);stroke:var(--black);stroke-width:1.5}
+.ibt{font:400 19px var(--f-body);fill:var(--muted)}
+.ibt.b{font-weight:600;fill:var(--ink)}
+.iarrow{stroke:var(--muted);stroke-width:2;fill:none}
+.iarrowhead{fill:var(--muted)}
+.iphone{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.iscreen{fill:var(--soft)}
+.iroute{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.istation{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.ist{font:500 13.5px var(--f-body);fill:var(--ink)}
+.iop{font:400 13px var(--f-body);fill:var(--muted)}
+.ipct{font:500 13px var(--f-mono);fill:var(--ink)}
+.itrainb{fill:var(--accent)}
+.itrainw{fill:var(--white)}
+.itrain{transition:transform 2.8s ease-in-out}
+.itower{fill:none;stroke:var(--t-op);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.itowerdot{fill:var(--t-op)}
+.idata{stroke:var(--data-line);stroke-width:2;stroke-dasharray:6 6;fill:none}
+.iq{fill:var(--yellow)}
+.iqt{font:700 22px var(--f-display);fill:var(--black)}
+.icap{font:400 16px var(--f-body);fill:var(--ink)}
+.icapif{fill:var(--card);stroke:var(--t-ccf);stroke-width:2;filter:drop-shadow(0 0 10px color-mix(in srgb, var(--t-ccf) 30%, transparent))}
+.icapift{font:600 18px var(--f-display);fill:var(--ink)}
+.icapifs{font:400 13.5px var(--f-body);fill:var(--muted)}
+.icapl{stroke:var(--t-ccf);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.inext{font:500 15px var(--f-body);fill:var(--accent)}
+
+@media (prefers-reduced-motion: reduce){.chip.pop{animation:none}.itrain,.beat,.until{transition:none}}

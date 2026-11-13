@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCAPIF Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/flow.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><img class="mark" src="assets/opencapif-logo.png" alt="OpenCAPIF logo" width="26" height="26"><span>OpenCAPIF</span><span class="crumb">/ live-demo</span><span class="envpill"><i></i>sandbox</span></div>
+    <!-- data-act values match ACT in js/data.js -->
+    <div class="acts" role="tablist" aria-label="Acts">
+      <button class="act" role="tab" data-act="3" aria-selected="true">The idea</button>
+      <button class="act" role="tab" data-act="0" aria-selected="false">Publish an API</button>
+      <button class="act" role="tab" data-act="1" aria-selected="false">Consume APIs</button>
+      <button class="act" role="tab" data-act="2" aria-selected="false">Your turn</button>
+    </div>
+    <div class="ctrl" id="ctrl">
+      <label class="mode" for="stepMode"><input type="checkbox" id="stepMode" checked> Step by step</label>
+      <button class="btn" id="prev"><span class="kbd before">←</span>Previous</button>
+      <button class="btn primary" id="next">Next step<span class="kbd">→</span></button>
+      <button class="btn" id="reset">Reset act</button>
+    </div>
+  </div>
+</header>
+
+<!-- Fixed layout. Acts 1 and 2 use head, stage, flow and result; act 0 uses intro; act 3 uses turn. -->
+<main id="main">
+  <div id="head" class="act-head"></div>
+  <div id="stage" class="stage"></div>
+  <section id="flow" class="panel flow" aria-label="Where each request goes"></section>
+  <section id="result" class="result"></section>
+  <div id="turn" class="turn" hidden></div>
+  <div id="intro" class="intro" hidden></div>
+</main>
+
+<!-- Plain scripts (no build step, works from file://). Order matters: content, then state, then views, then app. -->
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/state.js"></script>
+<script src="js/views.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

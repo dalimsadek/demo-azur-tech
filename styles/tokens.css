@@ -1,0 +1,51 @@
+/* Design tokens: every colour and font of the showcase lives here.
+   To re-theme, change values in this file only; base.css and flow.css never use raw colours. */
+:root{
+  color-scheme:light;
+
+  /* OpenCAPIF logo palette */
+  --orange:#f7941d; --yellow:#ffd200; --lime:#c5d300; --green:#23b574;
+  --indigo:#5e5aa8; --red:#ef4136; --black:#231f20; --black-hover:#000000; --white:#ffffff;
+  --ring:linear-gradient(90deg, var(--orange) 0 16.66%, var(--yellow) 16.66% 33.33%, var(--lime) 33.33% 50%,
+         var(--green) 50% 66.66%, var(--indigo) 66.66% 83.33%, var(--red) 83.33% 100%);
+
+  /* ground, surfaces, text */
+  --bg:#e4e3e9; --surface:#f6f5f8; --surface-2:#ecebf0; --card:#ffffff;
+  --ink:#1b1819; --muted:#423f47; --faint:#67646e;
+  --line:#d0ced8; --line-2:#a3a0ae; --soft:#e5e4eb; --dots:#c4c1cd;
+  --accent:var(--indigo);
+
+  /* status */
+  --ok:#1a9e62; --fail:#d8322a; --run:var(--indigo); --warn:#e8830f;
+  --ok-soft:#e9f8f1; --fail-soft:#fdecea; --fail-ink:#9b1c16;
+
+  /* who answers a call: Register, CAPIF core (CCF), an operator API, or nobody (local) */
+  --t-reg:#e8830f; --t-ccf:var(--indigo); --t-op:#1a9e62; --t-local:#423f47;
+  --t-reg-soft:#e8a65a; --t-ccf-soft:#8f8bc8; --t-op-soft:#6cc79e;
+  --t-ic:var(--black);   /* interconnection between CAPIFs (v2) */
+
+  /* HTTP method colours in the network log */
+  --m-get:#1a9e62; --m-post:#e8830f; --m-put:var(--indigo); --m-del:#d8322a; --m-local:#67646e;
+
+  /* code editor */
+  --code-bg:var(--black); --code-ink:#f2f1f3; --code-num:#6b676d; --code-cur:#3a3436; --code-mark:var(--yellow);
+  --c-com:#8d8b92; --c-str:var(--lime); --c-kw:var(--orange); --c-fn:var(--yellow);
+
+  /* request map */
+  --edge:#8f8c9a; --client-busy:#efeef7; --wallet:var(--surface); --chip-use:#fff8d6;
+  --token-fill:#fff6c2; --ca-box:#e9e8f4; --icon-line:#8d8b92; --data-line:#6f6c7a;
+
+  /* coverage quality: 3 video calls, 2 audio, 1 messages, 0 no signal */
+  --q3:var(--green); --q2:var(--yellow); --q1:var(--orange); --q0:#b9b6c3;
+
+  /* catalogue logo backgrounds (used by CATALOG in js/data.js) */
+  --b1:var(--orange); --b2:var(--indigo); --b3:var(--red); --b4:var(--black); --b5:var(--green); --logo-ink:#ffffff;
+
+  /* act tab underline colours */
+  --tab-idea:var(--orange); --tab-publish:var(--indigo); --tab-consume:var(--green); --tab-turn:var(--red);
+
+  /* fonts */
+  --f-display:"Geist", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Geist", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"Geist Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
